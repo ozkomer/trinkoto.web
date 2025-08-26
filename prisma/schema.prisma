@@ -1,0 +1,111 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+}
+
+model cars {
+  id          Int       @id @default(autoincrement())
+  name        String
+  price       Float
+  duration    String
+  carType     String
+  amenities   String
+  rating      String
+  fuelType    String
+  location    String
+  image       String
+  description String?
+  year        Int?
+  mileage     Int?
+  transmission String?
+  seats       Int?
+  doors       Int?
+  isAvailable Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime
+
+  bookings bookings[]
+  reviews  reviews[]
+}
+
+model users {
+  id        Int       @id @default(autoincrement())
+  email     String    @unique
+  password  String
+  firstName String
+  lastName  String
+  phone     String?
+  address   String?
+  isAdmin   Boolean   @default(false)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  bookings bookings[]
+  reviews  reviews[]
+}
+
+model bookings {
+  id        Int           @id @default(autoincrement())
+  userId    Int
+  carId     Int
+  startDate DateTime
+  endDate   DateTime
+  totalPrice Float
+  status    BookingStatus @default(PENDING)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  user users @relation(fields: [userId], references: [id])
+  car  cars  @relation(fields: [carId], references: [id])
+}
+
+model reviews {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  carId     Int
+  rating    Int
+  comment   String?
+  createdAt DateTime @default(now())
+
+  user users @relation(fields: [userId], references: [id])
+  car  cars  @relation(fields: [carId], references: [id])
+}
+
+model price_calculations {
+  id                  Int      @id @default(autoincrement())
+  first_name          String
+  last_name           String
+  phone               String
+  email               String?
+  year                Int
+  brand               String
+  model               String
+  body_type           String
+  fuel_type           String
+  transmission        String
+  type                String
+  equipment           String?
+  version             String?
+  km                  Int?
+  vehicle_type        String
+  avg_price           Float?
+  suggested_price     Float?
+  instant_sale_price  Float?
+  avg_km              Int?
+  suggested_price_min Float?
+  suggested_price_max Float?
+  api_response        Json?
+  created_at          DateTime @default(now())
+  updated_at          DateTime
+}

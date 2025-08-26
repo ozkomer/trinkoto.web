@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  app:
+    image: trinkoto-app:latest
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=postgresql://trinkoto_user:pantolon123500@10.11.47.3:5432/trinkoto_db
+      - CARDATA_PLUS_API_BASE_URL=https://api.cardataplus.com/v1
+      - CARDATA_PLUS_API_KEY=CDbA-PBzR-fLfzuWg30biD7Yn6gy1vtk-dEXelP3e1HIqtv3VNedW42_Dt_tX9XxkKEGn
+      - NEXT_PUBLIC_APP_URL=http://localhost:3000
+      - NEXT_PUBLIC_METADATA_BASE=http://localhost:3000
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf
+    depends_on:
+      - app
+    restart: unless-stopped

@@ -1,0 +1,25 @@
+[Unit]
+Description=Trinkoto Next.js Application
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/var/www/trinkoto.web
+Environment=NODE_ENV=production
+Environment=PORT=3000
+Environment=HOSTNAME=0.0.0.0
+Environment=DATABASE_URL=postgresql://trinkoto_user:pantolon123500@localhost:5432/trinkoto_db
+Environment=CARDATA_PLUS_API_BASE_URL=https://api.cardataplus.com/v1
+Environment=CARDATA_PLUS_API_KEY=CDbA-PBzR-fLfzuWg30biD7Yn6gy1vtk-dEXelP3e1HIqtv3VNedW42_Dt_tX9XxkKEGn
+Environment=NEXT_PUBLIC_APP_URL=http://your-domain.com
+Environment=NEXT_PUBLIC_METADATA_BASE=http://your-domain.com
+Environment=JWT_SECRET=your-production-jwt-secret-here
+Environment=NEXTAUTH_SECRET=your-production-nextauth-secret-here
+Environment=NEXTAUTH_URL=http://your-domain.com
+ExecStart=/var/www/trinkoto.web/start.sh
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
